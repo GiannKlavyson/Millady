@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imagens com corações e vídeo</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        /* overflow: hidden;  removido para permitir scroll */
+        background: linear-gradient(to bottom, #5C4033, #FF6600, #FFF5E1);
+        font-family: Arial, sans-serif;
+    }
+
+    #conteudo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .imagem {
+        width: 80%;
+        max-width: 500px;
+        margin: 50px 0;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    video {
+        width: 80%;
+        max-width: 600px;
+        border-radius: 15px;
+        margin: 50px 0;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        display: block;
+    }
+
+    .coracao {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        color: red;
+        animation: cair 5s linear infinite;
+    }
+
+    @keyframes cair {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0.5; }
+    }
+
+    #botaoPausar {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 12px;
+        font-size: 14px;
+        border: none;
+        border-radius: 8px;
+        background-color: #FF6600;
+        color: #fff;
+        cursor: pointer;
+        display: none;
+        z-index: 9999;
+    }
+</style>
+</head>
+<body>
+
+<div id="conteudo">
+    <img src="imagem1.png" class="imagem" alt="Imagem 1">
+    <img src="imagem1.jpg" class="imagem" alt="Imagem 2">
+    <img src="imagem2.jpg" class="imagem" alt="Imagem 3">
+    <img src="imagem3.jpg" class="imagem" alt="Imagem 4">
+    <img src="imagem4.jpg" class="imagem" alt="Imagem 5">
+    <img src="imagem5.jpg" class="imagem" alt="Imagem 6">
+    <img src="imagem6.jpg" class="imagem" alt="Imagem 7">
+    <img src="imagem7.jpg" class="imagem" alt="Imagem 8">
+    <img src="imagem8.jpg" class="imagem" alt="Imagem 9">
+
+    <video id="videoFinal" controls loop>
+        <source src="video1.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo HTML5.
+    </video>
+</div>
+
+<audio id="musicaFundo" src="musica2.mp3" autoplay loop></audio>
+
+<button id="botaoPausar">🔇 Parar música</button>
+
+<script>
+/* Corações caindo */
+function criarCoracao() {
+    const coracao = document.createElement('div');
+    coracao.classList.add('coracao');
+    coracao.textContent = '❤️';
+    coracao.style.left = Math.random() * window.innerWidth + 'px';
+    coracao.style.animationDuration = (4 + Math.random() * 3) + 's';
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 7000);
+}
+setInterval(criarCoracao, 300);
+
+/* Rolagem automática até o final */
+const velocidade = 10.5;
+const musicaFundo = document.getElementById('musicaFundo');
+const botaoPausar = document.getElementById('botaoPausar');
+let finalAlcancado = false;
+
+function rolarTela() {
+    if (!finalAlcancado) {
+        window.scrollBy(0, velocidade);
+    }
+
+    if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight && !finalAlcancado) {
+        finalAlcancado = true;
+        botaoPausar.style.display = 'block'; // mostra o botão
+    }
+
+    requestAnimationFrame(rolarTela);
+}
+
+rolarTela();
+
+// Botão para pausar música
+botaoPausar.addEventListener('click', () => {
+    musicaFundo.pause();
+    botaoPausar.style.display = 'none';
+});
+</script>
+</body>
+</html>

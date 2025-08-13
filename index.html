@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="icon" type="image/png" href="icone1.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emillyzinha ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        color: white;
+        text-align: center;
+        background: linear-gradient(to bottom, #5C3A21, #FF7F11, #F5E1B2);
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+    h1 {
+        margin-top: 20px;
+    }
+    #containerTexto {
+        width: 90%;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: rgba(0,0,0,0.2);
+        border-radius: 15px;
+        text-align: left;
+        min-height: 300px;
+        overflow-wrap: break-word;
+        position: relative;
+    }
+    #texto {
+        display: inline;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+    #contador {
+        display: none;
+        font-size: 1.5em;
+        margin-top: 20px;
+    }
+    .coracao {
+        position: absolute;
+        top: 0; /* inicia no topo */
+        font-size: 20px;
+        color: #FF6B81;
+        animation: cair 4s linear forwards;
+        pointer-events: none;
+    }
+    @keyframes cair {
+        0% { transform: translateY(0) scale(1); }
+        100% { transform: translateY(100vh) scale(0.5); } /* desce até o final da tela */
+    }
+</style>
+</head>
+<body>
+
+<h1>Tenho algo especial para você, Emillyzinha ❤️</h1>
+
+<div id="containerTexto">
+    <p id="texto"></p>
+</div>
+
+<p id="contador"></p>
+
+<audio id="musica" src="AllofMe.mp3"></audio>
+
+<script>
+const textoCompleto = `Lembro quando tudo começou, quando tornei-me ciente que te amava.  (Pouco Antes desse Dia 24 de Fevereiro)
+
+24 de Fevereiro; Sufocante não saber o que fazer, te olhei e pensei por um instante que você era minha e por um segundo fui banhado em felicidades, nós dois a sós em um local novo e calmo eu pensava mas nada falava e as duvidas sobre a reciprocidade do nosso amor me pegava desprevenido mas foi quando aquela garota aparentemente para mim incapaz de tomar iniciativa calou meus pensamentos. 
+
+Um Eu Te Amo bastante inesperado, entrou pelos meus ouvidos, calou a turbulência em minha mente e então naquela tarde sem chuva, choveu. 
+
+Você me acalmou, ali enfim eu observei um propósito, em frações de segundos esperança, ela me disse o que a todo momento eu queria dizer e me mostrou no mesmo instante um futuro almejável, um sorriso encantável e uma felicidade invejável.
+
+16 de Março, Concretizando expectativas firmamos compromisso em busca de felicidade, de forma acanhada começamos e adentramos ao longo da jornada...`;
+
+const btnComecar = document.createElement("button");
+btnComecar.innerText = "Clique para descobrir";
+document.body.insertBefore(btnComecar, document.getElementById("containerTexto"));
+
+const textoElemento = document.getElementById('texto');
+const musica = document.getElementById('musica');
+const contador = document.getElementById('contador');
+
+btnComecar.addEventListener('click', () => {
+    btnComecar.style.display = 'none';
+    textoElemento.innerHTML = "";
+    musica.play();
+    escreverTexto(0);
+    gerarCoracoes(); // inicia animação de corações
+});
+
+function escreverTexto(i) {
+    if (i < textoCompleto.length) {
+        textoElemento.innerHTML += textoCompleto.charAt(i);
+        i++;
+        setTimeout(() => escreverTexto(i), 42);
+    } else {
+        iniciarContador(20);
+    }
+}
+
+function iniciarContador(segundos) {
+    contador.style.display = 'block';
+    let tempoRestante = segundos;
+    contador.innerText = ` ${tempoRestante} segundos...`;
+    const intervalo = setInterval(() => {
+        tempoRestante--;
+        contador.innerText = ` ${tempoRestante} segundos...`;
+        if (tempoRestante <= 0) {
+            clearInterval(intervalo);
+            window.location.href = "imagens.html"; // troque pelo nome da página das imagens
+        }
+    }, 1000);
+}
+
+// Função para gerar corações caindo do topo continuamente
+function gerarCoracoes() {
+    setInterval(() => {
+        const coracao = document.createElement("div");
+        coracao.classList.add("coracao");
+        coracao.innerText = "❤️";
+        coracao.style.left = Math.random() * window.innerWidth + "px"; // posição horizontal aleatória
+        coracao.style.fontSize = (10 + Math.random() * 30) + "px";
+        coracao.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(coracao);
+        // remove após animação terminar
+        setTimeout(() => coracao.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
